@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empowered - Strength Training for Your Power Years</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: #2d2d2d;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #8b4367 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 1;
+            padding: 40px;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            background: white;
+            color: #c06c84;
+            padding: 18px 45px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        section {
+            padding: 100px 40px;
+        }
+
+        .about {
+            background: linear-gradient(to bottom, #fff 0%, #fef4f8 100%);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #8b4367;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, #ff6b9d, #c06c84);
+            margin: 20px auto;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #4a4a4a;
+        }
+
+        .credentials {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1) 0%, rgba(192, 108, 132, 0.1) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px auto;
+            max-width: 700px;
+            border: 2px solid #ff6b9d;
+        }
+
+        .credentials h3 {
+            color: #8b4367;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .credentials p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .services {
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #fef4f8 0%, #fff 100%);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(192, 108, 132, 0.1);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(192, 108, 132, 0.2);
+            border-color: #ff6b9d;
+        }
+
+        .service-card h3 {
+            font-size: 2rem;
+            color: #c06c84;
+            margin-bottom: 20px;
+        }
+
+        .service-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #5a5a5a;
+            margin-bottom: 20px;
+        }
+
+        .service-card .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #8b4367;
+            margin-top: 20px;
+        }
+
+        .workshop {
+            background: linear-gradient(135deg, #8b4367 0%, #c06c84 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .workshop .section-title {
+            color: white;
+        }
+
+        .workshop .section-title::after {
+            background: white;
+        }
+
+        .workshop-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .workshop p {
+            font-size: 1.2rem;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        .workshop-topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .topic {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .topic:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        .topic h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .testimonials {
+            background: #fef4f8;
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            font-style: italic;
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-size: 5rem;
+            color: #ff6b9d;
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+
+        .testimonial p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4a4a4a;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #c06c84;
+            font-style: normal;
+        }
+
+        .contact {
+            background: linear-gradient(to bottom, white 0%, #fef4f8 100%);
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact p {
+            font-size: 1.2rem;
+            line-height: 2;
+            margin-bottom: 40px;
+            color: #4a4a4a;
+        }
+
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .services-grid, .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Empowered</h1>
+            <p class="tagline">Strength Training for Your Power Years</p>
+            <p>This is your time. Perimenopause and menopause aren't a decline—they're a transformation. Your body is evolving, and so should your training. Build unstoppable strength, embrace your power, and thrive in the most magnificent chapter of your life.</p>
+            <a href="#services" class="cta-button">Start Your Journey</a>
+        </div>
+    </section>
+
+    <section class="about">
+        <h2 class="section-title">Your Body, Your Rules</h2>
+        <div class="about-content">
+            <p>You're not broken. You're not past your prime. You're stepping into the most powerful version of yourself—and your training should reflect that.</p>
+            <p>As a specialized trainer for perimenopausal and menopausal women, I understand the unique challenges you're facing: shifting hormones, muscle loss, metabolism changes, and the frustration of workouts that used to work but don't anymore.</p>
+            
+            <div class="credentials">
+                <h3>Medicine Meets Movement</h3>
+                <p><strong>Bachelor's in Kinesiology | Physician Assistant in Women's Health</strong></p>
+                <p>I bring a unique combination of clinical expertise and movement science to your training. As a PA specializing in women's health, I see firsthand what's happening inside your body during this transition. With my kinesiology background, I know exactly how to train you for optimal results. This isn't just fitness—it's evidence-based, medically-informed strength training designed specifically for your changing body.</p>
+            </div>
+
+            <p>Here's the truth: strength training is your secret weapon. It builds muscle, protects your bones, boosts your metabolism, and makes you feel like the absolute powerhouse you are. Together, we'll create a training program that works <em>with</em> your body, not against it.</p>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2 class="section-title">Train With Me</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>1:1 Personal Training</h3>
+                <p>Your body, your goals, your pace. Experience completely personalized strength training designed around your unique hormonal journey. Every session is tailored to how you feel, what you need, and where you want to go.</p>
+                <p><strong>What You Get:</strong> Customized programming, form correction, accountability, and a cheerleader who celebrates every single win with you.</p>
+                <p class="price">Investment: Contact for Pricing</p>
+                <a href="#contact" class="cta-button" style="margin-top: 20px;">Let's Talk</a>
+            </div>
+
+            <div class="service-card">
+                <h3>Semi-Private Training</h3>
+                <p>Strength in numbers. Train with 2-4 like-minded women who get it. Experience the motivation of a group with the attention of personalized coaching. Build your body and your sisterhood.</p>
+                <p><strong>What You Get:</strong> Small group energy, individualized attention, programming that adapts to each person, and a community of women lifting each other up—literally.</p>
+                <p class="price">Investment: Contact for Pricing</p>
+                <a href="#contact" class="cta-button" style="margin-top: 20px;">Join the Crew</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="workshop">
+        <h2 class="section-title">Hormone Wisdom Workshop</h2>
+        <div class="workshop-content">
+            <p>Knowledge is power. Understanding what's happening in your body changes everything. Join my comprehensive workshop where we demystify perimenopause and menopause and give you the tools to thrive.</p>
+            
+            <div class="workshop-topics">
+                <div class="topic">
+                    <h4>Hormone 101</h4>
+                    <p>What's really happening during perimenopause and menopause, and why your body isn't betraying you.</p>
+                </div>
+                <div class="topic">
+                    <h4>Nutrition Strategies</h4>
+                    <p>How to eat to support your hormones, build muscle, and feel incredible in your skin.</p>
+                </div>
+                <div class="topic">
+                    <h4>Training Tactics</h4>
+                    <p>Why strength training is non-negotiable and how to structure workouts for maximum results.</p>
+                </div>
+                <div class="topic">
+                    <h4>Mind-Body Connection</h4>
+                    <p>Stress management, sleep optimization, and mental wellness strategies that actually work.</p>
+                </div>
+                <div class="topic">
+                    <h4>Symptom Solutions</h4>
+                    <p>Natural approaches to managing hot flashes, mood swings, sleep issues, and more.</p>
+                </div>
+                <div class="topic">
+                    <h4>Your Power Plan</h4>
+                    <p>Leave with a personalized action plan to implement immediately.</p>
+                </div>
+            </div>
+
+            <a href="#contact" class="cta-button">Reserve Your Spot</a>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h2 class="section-title">Transformed Lives</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial">
+                <p>I thought my strong days were behind me. I was so wrong. Six months in, I'm lifting heavier than I did in my 30s and feeling like a complete goddess.</p>
+                <p class="testimonial-author">— Sarah, 51</p>
+            </div>
+            <div class="testimonial">
+                <p>The workshop changed my entire perspective. I finally understand my body and stopped fighting against it. The training has given me my confidence back—and then some.</p>
+                <p class="testimonial-author">— Michelle, 48</p>
+            </div>
+            <div class="testimonial">
+                <p>Semi-private sessions are the highlight of my week. The women I train with have become my friends, and we're all getting stronger together. It's magic.</p>
+                <p class="testimonial-author">— Jennifer, 53</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="section-title">Let's Get Started</h2>
+        <div class="contact-content">
+            <p>Your transformation begins with a conversation. Whether you're ready to lift heavy, join a powerful community, or learn how to support your body through this transition, I'm here for you.</p>
+            <p>This is your invitation to step into your power.</p>
+            <a href="mailto:hello@empoweredstrength.com" class="cta-button">Book Your Consultation</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Empowered Strength Training. All rights reserved.</p>
+        <p>Designed for women who refuse to dim their light.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
